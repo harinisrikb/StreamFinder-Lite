@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Availability — StreamFinder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #111214;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .global-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            border-bottom: 1px solid #2c2d31;
+        }
+
+        .global-logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .gold {
+            color: #e5b86b;
+        }
+
+        .back-link {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .global-container {
+            max-width: 1350px;
+            margin: auto;
+            padding: 55px 4%;
+        }
+
+        .eyebrow {
+            color: #e5b86b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .global-container h1 {
+            font-size: 44px;
+            margin: 18px 0;
+        }
+
+        .description {
+            color: #a3a5ad;
+            line-height: 1.7;
+        }
+
+        .global-panel {
+            background: #191b1f;
+            border: 1px solid #303136;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 30px 0;
+        }
+
+        .global-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: #111214;
+            color: white;
+            border: 1px solid #383940;
+            border-radius: 8px;
+            padding: 17px;
+            font-size: 16px;
+        }
+
+        .country-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .country-option {
+            background: #24262b;
+            border: 1px solid #36383d;
+            border-radius: 7px;
+            padding: 12px 16px;
+            cursor: pointer;
+        }
+
+        .country-option input {
+            accent-color: #e5b86b;
+            margin-right: 7px;
+        }
+
+        .global-button {
+            background: #e5b86b;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .global-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .movie-summary {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .movie-summary img {
+            width: 125px;
+            border-radius: 8px;
+        }
+
+        .global-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .global-stat {
+            background: #191b1f;
+            border: 1px solid #303136;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .global-stat span {
+            color: #a3a5ad;
+            font-size: 14px;
+        }
+
+        .global-stat h2 {
+            color: #e5b86b;
+            margin: 15px 0 0;
+        }
+
+        .country-result {
+            background: #191b1f;
+            border: 1px solid #303136;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 18px;
+        }
+
+        .country-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .country-heading h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .provider-count {
+            color: #e5b86b;
+            font-weight: bold;
+        }
+
+        .provider-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .provider-tag {
+            background: #282a2f;
+            border: 1px solid #383a40;
+            padding: 9px 13px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .bar-track {
+            height: 7px;
+            background: #303136;
+            border-radius: 5px;
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #e5b86b;
+            border-radius: 5px;
+        }
+
+        .available {
+            color: #72d6a0;
+        }
+
+        .unavailable {
+            color: #ed8585;
+        }
+
+        .failed {
+            color: #e5b86b;
+        }
+
+        .global-footer {
+            padding: 30px 5%;
+            border-top: 1px solid #303136;
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+    </style>
+<link rel="stylesheet" href="/static/sf-final.css">
+<link rel="icon" href="/static/streamfinder.svg">
+<style>body{--gold:#ff5964;--bg:#0d0e10;--panel:#17181c;--border:#2b2d33;--muted:#a3a5af}</style><link rel="stylesheet" href="/static/sf-tools.css"><link rel="stylesheet" href="/static/sf-pro.css"></head>
+
+<body data-sf-page="global"><!-- SF FINAL --><aside class="sf-sidebar" aria-label="Main navigation"><a class="sf-brand" href="/"><b>STREAM<span>FINDER</span></b><small>STREAMING INTELLIGENCE</small></a><div class="sf-label">WORKSPACE</div><a class="sf-link " href="/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg><span>Home</span></a><a class="sf-link " href="/bulk" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Bulk Search</span></a><a class="sf-link sf-active" href="/global" aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c6 6 6 14 0 20 M12 2c-6 6-6 14 0 20"/></svg><span>Global Explorer</span></a><a class="sf-link " href="/optimizer" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M16 15h2"/></svg><span>Subscription Optimizer</span></a><a class="sf-link " href="/licensing" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18"/></svg><span>Licensing Timeline</span></a><a class="sf-link " href="/watchlist" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Watchlist</span></a><a class="sf-link " href="/analysis" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16l4-5 4 2 6-8"/></svg><span>Algorithm Analysis</span></a><div class="sf-bottom"><i></i> Movie discovery &amp; analytics</div></aside><div class="sf-mobile"><a href="/">STREAM<span>FINDER</span></a><button type="button" onclick="document.body.classList.toggle('sf-open')" aria-label="Toggle navigation">Menu</button></div>
+
+<div class="sf-legacy" hidden><nav class="global-nav">
+    <a href="/" class="global-logo">
+        STREAM<span class="gold">FINDER</span>
+    </a>
+
+    <a href="/" class="back-link">Back to Home</a>
+</nav></div>
+
+<main class="global-container">
+
+    <div class="eyebrow">EXPLORE WITHOUT BORDERS</div>
+
+    <h1>Global Availability</h1>
+
+    <p class="description">
+        Discover where a movie is available across different
+        countries and compare subscription platforms.
+    </p>
+
+    <div class="global-panel">
+
+        <input
+            type="text"
+            id="movieInput"
+            class="global-input"
+            placeholder="Enter a movie name..."
+        >
+
+        <p class="description">Select countries to compare</p>
+
+        <div class="country-options">
+
+            <label class="country-option">
+                <input type="checkbox" value="IN" checked>
+                🇮🇳 India
+            </label>
+
+            <label class="country-option">
+                <input type="checkbox" value="US" checked>
+                🇺🇸 USA
+            </label>
+
+            <label class="country-option">
+                <input type="checkbox" value="GB" checked>
+                🇬🇧 United Kingdom
+            </label>
+
+            <label class="country-option">
+                <input type="checkbox" value="CA" checked>
+                🇨🇦 Canada
+            </label>
+
+            <label class="country-option">
+                <input type="checkbox" value="AU" checked>
+                🇦🇺 Australia
+            </label>
+
+            <label class="country-option">
+                <input type="checkbox" value="JP" checked>
+                🇯🇵 Japan
+            </label>
+
+            <label class="country-option">
+                <input type="checkbox" value="TW" checked>
+                🇹🇼 Taiwan
+            </label>
+
+        </div>
+
+        <button
+            id="compareButton"
+            class="global-button"
+            onclick="compareMovie()">
+            Compare Availability
+        </button>
+
+    </div>
+
+    <div id="globalResults"></div>
+
+</main>
+
+<footer class="global-footer">
+    STREAMFINDER — Data Structures and Algorithm Analysis Project
+    <br>
+    Movie availability data provided by JustWatch via TMDB.
+    <br>
+    Subscription availability only. Provider plans and channels
+    are counted separately.
+</footer>
+
+<script>
+
+const flags = {
+    IN: "🇮🇳",
+    US: "🇺🇸",
+    GB: "🇬🇧",
+    CA: "🇨🇦",
+    AU: "🇦🇺",
+    JP: "🇯🇵",
+    TW: "🇹🇼"
+};
+
+function escapeHTML(value) {
+    const element = document.createElement("div");
+    element.textContent = String(value ?? "");
+    return element.innerHTML;
+}
+
+async function compareMovie() {
+
+    const movie = document
+        .getElementById("movieInput")
+        .value.trim();
+
+    const countries = Array.from(
+        document.querySelectorAll(
+            ".country-options input:checked"
+        )
+    ).map(input => input.value);
+
+    const results = document.getElementById("globalResults");
+    const button = document.getElementById("compareButton");
+
+    if (!movie) {
+        alert("Please enter a movie name.");
+        return;
+    }
+
+    if (countries.length === 0) {
+        alert("Please select at least one country.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Comparing...";
+
+    results.textContent = "Checking regional availability...";
+
+    try {
+
+        const response = await fetch(
+            "/api/global-availability",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    movie: movie,
+                    countries: countries
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+            results.textContent =
+                data.error || "Unable to retrieve results.";
+            return;
+        }
+
+        const info = data.movie;
+
+        const maxProviders = Math.max(
+            1,
+            ...data.countries.map(c => c.provider_count)
+        );
+
+        results.innerHTML = `
+            <div class="movie-summary">
+
+                <div id="moviePoster"></div>
+
+                <div>
+                    <h1>${escapeHTML(info.title)}</h1>
+
+                    <p class="gold">
+                        ${escapeHTML((info.release_date || "").slice(0, 4))}
+                        | ★ ${Number(info.rating || 0).toFixed(1)}
+                    </p>
+
+                    <p class="description">
+                        ${escapeHTML(info.overview)}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="global-stats">
+
+                <div class="global-stat">
+                    <span>Countries Checked</span>
+                    <h2>${data.total_countries}</h2>
+                </div>
+
+                <div class="global-stat">
+                    <span>Available Countries</span>
+                    <h2>${data.available_countries}</h2>
+                </div>
+
+                <div class="global-stat">
+                    <span>Unique Provider Entries</span>
+                    <h2>${data.unique_platforms.length}</h2>
+                </div>
+
+                <div class="global-stat">
+                    <span>Failed Requests</span>
+                    <h2>${data.failed_countries}</h2>
+                </div>
+
+                <div class="global-stat">
+                    <span>Execution Time</span>
+                    <h2>${Number(data.execution_time).toFixed(3)}s</h2>
+                </div>
+
+            </div>
+
+            <h2>Country Rankings</h2>
+
+            <p class="description">
+                Ranked by subscription provider count using Merge Sort.
+            </p>
+        `;
+
+        if (info.poster &&
+            info.poster.startsWith("https://image.tmdb.org/")) {
+
+            const poster = document.createElement("img");
+            poster.src = info.poster;
+            poster.alt = info.title;
+
+            document.getElementById("moviePoster")
+                .appendChild(poster);
+        }
+
+        let rank = 0;
+        let previousCount = null;
+        let successfulCount = 0;
+
+        data.countries.forEach(country => {
+
+            const failed = country.status === "Request failed";
+
+            if (!failed) {
+                successfulCount++;
+
+                if (country.provider_count !== previousCount) {
+                    rank = successfulCount;
+                }
+
+                previousCount = country.provider_count;
+            }
+
+            const width =
+                (country.provider_count / maxProviders) * 100;
+
+            const statusClass = failed
+                ? "failed"
+                : country.provider_count > 0
+                ? "available"
+                : "unavailable";
+
+            const providers = country.providers.map(
+                provider => `
+                    <span class="provider-tag">
+                        ${escapeHTML(provider)}
+                    </span>
+                `
+            ).join("");
+
+            results.insertAdjacentHTML("beforeend", `
+                <div class="country-result">
+
+                    <div class="country-heading">
+
+                        <h2>
+                            ${failed ? "—" : "#" + rank}
+                            ${flags[country.country_code] || ""}
+                            ${escapeHTML(country.country_name)}
+                        </h2>
+
+                        <span class="provider-count">
+                            ${failed
+                                ? "Unknown"
+                                : country.provider_count + " Providers"}
+                        </span>
+
+                    </div>
+
+                    <p class="${statusClass}">
+                        ${escapeHTML(country.status)}
+                    </p>
+
+                    ${failed ? "" : `
+                        <div class="bar-track">
+                            <div class="bar-fill"
+                                 style="width:${width}%">
+                            </div>
+                        </div>
+                    `}
+
+                    <div class="provider-list">
+                        ${providers || (
+                            failed
+                            ? "Unable to retrieve providers. Try again."
+                            : "No subscription providers reported."
+                        )}
+                    </div>
+
+                </div>
+            `);
+        });
+
+    } catch (error) {
+
+        results.textContent =
+            "Unable to connect to the server. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Compare Availability";
+    }
+}
+
+document.getElementById("movieInput")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter" &&
+            !document.getElementById("compareButton").disabled) {
+            compareMovie();
+        }
+    });
+
+</script>
+
+<script src="/static/sf-pro.js"></script></body>
+</html>

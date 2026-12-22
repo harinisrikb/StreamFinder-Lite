@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Licensing Timeline | StreamFinder</title>
+
+    <style>
+        :root {
+            --bg: #101112;
+            --panel: #191a1c;
+            --border: #2d2e30;
+            --gold: #e7ba70;
+            --text: #f2f2f2;
+            --muted: #999b9f;
+            --green: #79c49b;
+            --red: #df8585;
+            --blue: #89ace3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        nav {
+            padding: 22px 6%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 15px 0;
+            letter-spacing: -1.5px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 0 0 22px;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .notice {
+            border-left: 3px solid var(--gold);
+            background: #211e19;
+            padding: 15px 18px;
+            color: #c9b58f;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 28px 0;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #393a3d;
+            border-radius: 7px;
+            background: #111214;
+            color: var(--text);
+            padding: 0 12px;
+            font-size: 14px;
+            color-scheme: dark;
+        }
+
+        input:focus, select:focus {
+            outline: 1px solid var(--gold);
+        }
+
+        button {
+            height: 46px;
+            border: none;
+            border-radius: 7px;
+            background: var(--gold);
+            color: #171717;
+            padding: 0 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f1cb8e;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .examples {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 16px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 34px;
+            margin-top: 12px;
+        }
+
+        .gold { color: var(--gold); }
+        .active { color: var(--green); }
+        .expired { color: var(--red); }
+        .upcoming { color: var(--blue); }
+
+        .result-heading {
+            margin: 35px 0 20px;
+        }
+
+        .result-heading h2 {
+            margin-bottom: 8px;
+        }
+
+        .timeline-axis {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0 15px 175px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .platform-name {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .track {
+            position: relative;
+            background: #111214;
+            height: 34px;
+            border-radius: 5px;
+        }
+
+        .timeline-bar {
+            position: absolute;
+            height: 100%;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .bar-active {
+            background: #35694e;
+        }
+
+        .bar-expired {
+            background: #814747;
+        }
+
+        .bar-upcoming {
+            background: #3c587e;
+        }
+
+        .date-marker {
+            position: absolute;
+            top: -5px;
+            bottom: -5px;
+            border-left: 2px dashed var(--gold);
+            z-index: 2;
+        }
+
+        .legend {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .legend span::before {
+            content: "● ";
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .expiry-value {
+            font-size: 36px;
+            color: var(--gold);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .metric span {
+            color: var(--muted);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: normal;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .status-active {
+            background: #20392b;
+            color: var(--green);
+        }
+
+        .status-expired {
+            background: #3c2525;
+            color: var(--red);
+        }
+
+        .status-upcoming {
+            background: #25344b;
+            color: var(--blue);
+        }
+
+        #message {
+            color: var(--muted);
+            text-align: center;
+            padding: 25px;
+            line-height: 1.7;
+        }
+
+        footer {
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+            padding: 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 800px) {
+            .search-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .timeline-row {
+                grid-template-columns: 110px 1fr;
+                gap: 10px;
+            }
+
+            .timeline-axis {
+                margin-left: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 30px 15px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="/static/sf-final.css">
+<link rel="icon" href="/static/streamfinder.svg">
+<style>body{--gold:#ff5964;--bg:#0d0e10;--panel:#17181c;--border:#2b2d33;--muted:#a3a5af}</style><link rel="stylesheet" href="/static/sf-tools.css"><link rel="stylesheet" href="/static/sf-pro.css"></head>
+
+<body data-sf-page="licensing"><!-- SF FINAL --><aside class="sf-sidebar" aria-label="Main navigation"><a class="sf-brand" href="/"><b>STREAM<span>FINDER</span></b><small>STREAMING INTELLIGENCE</small></a><div class="sf-label">WORKSPACE</div><a class="sf-link " href="/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg><span>Home</span></a><a class="sf-link " href="/bulk" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Bulk Search</span></a><a class="sf-link " href="/global" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c6 6 6 14 0 20 M12 2c-6 6-6 14 0 20"/></svg><span>Global Explorer</span></a><a class="sf-link " href="/optimizer" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M16 15h2"/></svg><span>Subscription Optimizer</span></a><a class="sf-link sf-active" href="/licensing" aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18"/></svg><span>Licensing Timeline</span></a><a class="sf-link " href="/watchlist" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Watchlist</span></a><a class="sf-link " href="/analysis" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16l4-5 4 2 6-8"/></svg><span>Algorithm Analysis</span></a><div class="sf-bottom"><i></i> Movie discovery &amp; analytics</div></aside><div class="sf-mobile"><a href="/">STREAM<span>FINDER</span></a><button type="button" onclick="document.body.classList.toggle('sf-open')" aria-label="Toggle navigation">Menu</button></div>
+
+<div class="sf-legacy" hidden><nav>
+    <a href="/" class="brand">StreamFinder.</a>
+    <a href="/">← Back to Home</a>
+</nav></div>
+
+<main>
+
+    <p class="eyebrow">
+        REGIONAL LICENSING INTELLIGENCE
+    </p>
+
+    <h1>Licensing Timeline</h1>
+
+    <p class="description">
+        Explore regional licensing windows,
+        track expiration dates and analyze
+        availability periods using advanced
+        data structures.
+    </p>
+
+    <div class="notice">
+        <strong>Demonstration dataset:</strong>
+        Licensing dates are simulated for academic
+        algorithm analysis. They do not represent
+        verified OTT contracts or live availability.
+    </div>
+
+    <div class="panel">
+
+        <form id="licensingForm">
+
+            <div class="search-grid">
+
+                <div>
+                    <label for="movie">Movie title</label>
+                    <input
+                        id="movie"
+                        type="text"
+                        placeholder="Enter movie name"
+                        value="Interstellar"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="country">Region</label>
+
+                    <select id="country">
+                        <option value="IN">India</option>
+                        <option value="US">United States</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="CA">Canada</option>
+                        <option value="AU">Australia</option>
+                        <option value="JP">Japan</option>
+                        <option value="TW">Taiwan</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="analysisDate">
+                        Analysis date
+                    </label>
+
+                    <input
+                        id="analysisDate"
+                        type="date"
+                        required
+                    >
+                </div>
+
+                <button id="searchButton" type="submit">
+                    Analyze Timeline
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="examples">
+            Sample movies: Interstellar, Inception,
+            Dune and Oppenheimer.
+            India contains records for all four.
+        </div>
+
+    </div>
+
+    <div id="message" role="status">
+        Select a movie, region and date
+        to analyze licensing records.
+    </div>
+
+    <section id="results" hidden>
+
+        <div class="result-heading">
+            <h2 id="resultTitle"></h2>
+            <div class="description" id="resultDate"></div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <span>Total Licenses</span>
+                <strong class="gold" id="total">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Active Licenses</span>
+                <strong class="active" id="active">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Expired Licenses</span>
+                <strong class="expired" id="expired">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Upcoming Licenses</span>
+                <strong class="upcoming" id="upcoming">0</strong>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Licensing Windows</h2>
+
+            <div class="timeline-axis" id="timelineAxis">
+            </div>
+
+            <div id="timelineChart"></div>
+
+            <div class="legend">
+                <span class="active">Active</span>
+                <span class="expired">Expired</span>
+                <span class="upcoming">Upcoming</span>
+                <span class="gold">Selected date</span>
+            </div>
+
+        </div>
+
+        <div class="details-grid">
+
+            <div class="panel">
+
+                <p class="eyebrow">
+                    EXPIRATION TRACKER
+                </p>
+
+                <h2>Nearest Expiration</h2>
+
+                <div id="expiryPlatform"></div>
+
+                <div class="expiry-value"
+                     id="expiryDays"></div>
+
+                <div class="description"
+                     id="expiryDate"></div>
+
+                <p class="examples">
+                    Earliest expiration among active licenses
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <p class="eyebrow">
+                    ALGORITHM INSIGHTS
+                </p>
+
+                <h2>Performance Analysis</h2>
+
+                <div class="metric">
+                    <span>Tree construction</span>
+                    <strong id="buildTime"></strong>
+                </div>
+
+                <div class="metric">
+                    <span>Interval Tree search</span>
+                    <strong id="intervalTime"></strong>
+                </div>
+
+                <p class="examples">
+                    Single-run timings. Larger benchmarks
+                    are required for performance conclusions.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Detailed Licensing Records</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="licenseTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    StreamFinder · Data Structures and Algorithm Analysis
+</footer>
+
+<script>
+
+    const $ = id => document.getElementById(id);
+
+    const today = new Date();
+
+    $("analysisDate").value =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+
+    function formatDate(value) {
+
+        return new Date(value + "T00:00:00Z")
+            .toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                timeZone: "UTC"
+            });
+    }
+
+
+    function microseconds(value) {
+
+        return (value * 1000000).toFixed(2) + " µs";
+    }
+
+
+    function renderTimeline(records, selectedDate) {
+
+        const chart = $("timelineChart");
+        const axis = $("timelineAxis");
+
+        chart.replaceChildren();
+        axis.replaceChildren();
+
+        const day = 86400000;
+
+        const selected = Date.parse(selectedDate);
+
+        const minDate = Math.min(
+            selected,
+            ...records.map(
+                r => Date.parse(r.start_date)
+            )
+        );
+
+        const maxDate = Math.max(
+            selected + day,
+            ...records.map(
+                r => Date.parse(r.end_date) + day
+            )
+        );
+
+        const duration = Math.max(
+            maxDate - minDate,
+            day
+        );
+
+        for (let i = 0; i <= 4; i++) {
+
+            const label = document.createElement("span");
+
+            const tick = new Date(
+                minDate + duration * i / 4
+            );
+
+            label.textContent =
+                tick.toLocaleDateString("en-GB", {
+                    month: "short",
+                    year: "2-digit",
+                    timeZone: "UTC"
+                });
+
+            axis.appendChild(label);
+        }
+
+        records.forEach(record => {
+
+            const start = Date.parse(record.start_date);
+            const end = Date.parse(record.end_date) + day;
+
+            const left =
+                (start - minDate) / duration * 100;
+
+            const width =
+                (end - start) / duration * 100;
+
+            const markerPosition =
+                (selected - minDate) / duration * 100;
+
+            const row = document.createElement("div");
+            row.className = "timeline-row";
+
+            const name = document.createElement("div");
+            name.className = "platform-name";
+            name.textContent = record.platform;
+
+            const track = document.createElement("div");
+            track.className = "track";
+
+            const bar = document.createElement("div");
+
+            bar.className =
+                "timeline-bar bar-" +
+                record.status.toLowerCase();
+
+            bar.style.left = left + "%";
+            bar.style.width = width + "%";
+
+            bar.textContent = record.status;
+
+            bar.title =
+                record.platform + ": " +
+                record.start_date + " to " +
+                record.end_date;
+
+            const marker = document.createElement("div");
+
+            marker.className = "date-marker";
+            marker.style.left = markerPosition + "%";
+
+            track.append(bar, marker);
+            row.append(name, track);
+            chart.appendChild(row);
+        });
+    }
+
+
+    function renderTable(records) {
+
+        const table = $("licenseTable");
+
+        table.replaceChildren();
+
+        records.forEach(record => {
+
+            const row = document.createElement("tr");
+
+            [
+                record.platform,
+                formatDate(record.start_date),
+                formatDate(record.end_date)
+
+            ].forEach(value => {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value;
+
+                row.appendChild(cell);
+            });
+
+            const statusCell =
+                document.createElement("td");
+
+            const status = document.createElement("span");
+
+            status.className =
+                "status status-" +
+                record.status.toLowerCase();
+
+            status.textContent = record.status;
+
+            statusCell.appendChild(status);
+            row.appendChild(statusCell);
+
+            table.appendChild(row);
+        });
+    }
+
+
+    function displayResults(data) {
+
+        const countryName =
+            $("country").selectedOptions[0].textContent;
+
+        $("resultTitle").textContent =
+            data.movie + " — " + countryName;
+
+        $("resultDate").textContent =
+            "Analysis date: " +
+            formatDate(data.selected_date);
+
+        $("total").textContent = data.total_licenses;
+        $("active").textContent = data.active_licenses;
+        $("expired").textContent = data.expired_licenses;
+        $("upcoming").textContent = data.upcoming_licenses;
+
+        renderTimeline(
+            data.timeline,
+            data.selected_date
+        );
+
+        renderTable(data.timeline);
+
+        const expiry = data.nearest_expiration;
+
+        if (expiry) {
+
+            $("expiryPlatform").textContent =
+                expiry.platform;
+
+            $("expiryDays").textContent =
+                expiry.days_remaining + " days";
+
+            $("expiryDate").textContent =
+                "Expires on " +
+                formatDate(expiry.expiry_date);
+
+        } else {
+
+            $("expiryPlatform").textContent =
+                "No active licenses";
+
+            $("expiryDays").textContent = "—";
+
+            $("expiryDate").textContent =
+                "No active expiration to track.";
+        }
+
+        const analysis = data.algorithm_analysis;
+
+        $("buildTime").textContent =
+            microseconds(analysis.tree_build_time);
+
+        $("intervalTime").textContent =
+            microseconds(analysis.interval_tree_time);
+
+        $("message").hidden = true;
+        $("results").hidden = false;
+    }
+
+
+    $("licensingForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const movie = $("movie").value.trim();
+            const country = $("country").value;
+            const date = $("analysisDate").value;
+
+            if (!movie || !date) {
+                return;
+            }
+
+            $("results").hidden = true;
+            $("message").hidden = false;
+
+            $("message").textContent =
+                "Analyzing licensing records...";
+
+            $("searchButton").disabled = true;
+            $("searchButton").textContent = "Analyzing...";
+
+            try {
+
+                const response = await fetch(
+                    "/api/licensing",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            movie: movie,
+                            country: country,
+                            date: date
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error || "Analysis failed."
+                    );
+                }
+
+                if (data.total_licenses === 0) {
+
+                    $("message").textContent =
+                        "No simulated licensing records " +
+                        "found for this movie and region. " +
+                        "Try Interstellar in India.";
+
+                    return;
+                }
+
+                displayResults(data);
+
+            } catch (error) {
+
+                $("message").textContent =
+                    error.message ||
+                    "Unable to connect to the server.";
+
+            } finally {
+
+                $("searchButton").disabled = false;
+
+                $("searchButton").textContent =
+                    "Analyze Timeline";
+            }
+        }
+    );
+
+</script>
+
+<script src="/static/sf-pro.js"></script></body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm Analysis | StreamFinder</title>
+<link rel="icon" href="/static/streamfinder.svg">
+<link rel="stylesheet" href="/static/sf-final.css">
+<link rel="stylesheet" href="/static/sf-tools.css">
+<link rel="stylesheet" href="/static/sf-pro.css">
+<style>
+*{box-sizing:border-box}body{color:#f5f5f7;font-family:Arial,sans-serif;margin:0}
+h1,h2,p{margin-top:0}p{color:#a3a5af;line-height:1.55}button{cursor:pointer}button:disabled{opacity:.65;cursor:wait}
+.analysis-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}
+.analysis-head p{margin:0}.analysis-head button{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,445px),1fr));gap:14px}
+.panel{min-width:0;line-height:1.5}.panel h2{margin:0 0 6px}.complexity{font-size:12px;color:#ff6976}
+.metrics{width:100%;border-collapse:collapse;font-size:12px;text-align:left;font-variant-numeric:tabular-nums}
+.metrics td,.metrics th{padding:8px 6px;border-bottom:1px solid #30323a;white-space:nowrap}
+.metrics th{font-size:11px}.bar{width:100%;height:5px;border-radius:8px;background:#30323a;margin:5px 0 0}
+.bar i{display:block;height:100%;border-radius:8px;background:#ff5964}
+#status{min-height:24px;color:#c4c5cb}.empty{color:#92949e;font-size:13px}
+footer{padding:18px;text-align:center;border-top:1px solid #30323a;font-size:12px}
+@media(max-width:650px){.analysis-head{align-items:flex-start;flex-direction:column}.metrics td,.metrics th{padding:6px 4px}}
+</style>
+</head>
+<body data-sf-page="analysis"><!-- SF FINAL --><aside class="sf-sidebar" aria-label="Main navigation"><a class="sf-brand" href="/"><b>STREAM<span>FINDER</span></b><small>STREAMING INTELLIGENCE</small></a><div class="sf-label">WORKSPACE</div><a class="sf-link " href="/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg><span>Home</span></a><a class="sf-link " href="/bulk" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Bulk Search</span></a><a class="sf-link " href="/global" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c6 6 6 14 0 20 M12 2c-6 6-6 14 0 20"/></svg><span>Global Explorer</span></a><a class="sf-link " href="/optimizer" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M16 15h2"/></svg><span>Subscription Optimizer</span></a><a class="sf-link " href="/licensing" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18"/></svg><span>Licensing Timeline</span></a><a class="sf-link " href="/watchlist" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Watchlist</span></a><a class="sf-link sf-active" href="/analysis" aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16l4-5 4 2 6-8"/></svg><span>Algorithm Analysis</span></a><div class="sf-bottom"><i></i> Movie discovery &amp; analytics</div></aside><div class="sf-mobile"><a href="/">STREAM<span>FINDER</span></a><button type="button" onclick="document.body.classList.toggle('sf-open')" aria-label="Toggle navigation">Menu</button></div>
+
+
+<main>
+  <header class="analysis-head">
+    <div><h1>Algorithm Analysis</h1><p>Measure how each core technique performs as the input size increases.</p></div>
+    <button id="run" type="button">Run Benchmarks</button>
+  </header>
+  <p id="status" role="status">Ready to benchmark four techniques.</p>
+  <div class="grid">
+    <section class="panel">
+      <h2>Merge Sort</h2><div class="complexity">Time O(n log n) · Space O(n)</div>
+      <p>Sorts movie ratings and country rankings.</p><div id="sorting" class="empty">Run benchmarks to view results.</div>
+    </section>
+    <section class="panel">
+      <h2>Hashing</h2><div class="complexity">Average lookup O(1) · Index space O(n)</div>
+      <p>Finds exact keys with a hash index. Each run performs 100 lookups; construction is measured separately.</p><div id="hashing" class="empty">Run benchmarks to view results.</div>
+    </section>
+    <section class="panel">
+      <h2>Dynamic Programming + Bitmasking</h2><div class="complexity">Up to 2ⁿ coverage states</div>
+      <p>Finds the cheapest full-coverage subscription combination, or the cheapest maximum coverage. Tests use 10 synthetic providers.</p><div id="optimizer" class="empty">Run benchmarks to view results.</div>
+    </section>
+    <section class="panel">
+      <h2>Interval Tree</h2><div class="complexity">Build O(n log n) · Query O(n) worst case</div>
+      <p>Finds active licensing periods. Each run performs 100 date queries; construction is measured separately.</p><div id="licensing" class="empty">Run benchmarks to view results.</div>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Benchmark Method</h2>
+    <p>Synthetic datasets · fixed seed 42 · median of five timed runs. Peak traced Python allocations are measured in a separate run, in KiB, excluding input data. Times do not include network requests. Red bars compare time within each technique, not between different tasks.</p>
+  </section>
+</main>
+<footer>StreamFinder Lite · Design and Analysis of Algorithms</footer>
+<script>
+const button = document.getElementById("run");
+const statusText = document.getElementById("status");
+const fmt = (v, digits=3) => Number(v).toFixed(digits);
+
+function table(id, rows, extra, showSetup=false, sizeLabel="Elements") {
+    const max = Math.max(...rows.map(r => r.time_ms), 0.000001);
+    const header = [sizeLabel, "Time (ms)", "Peak (KiB)", ...(showSetup ? ["Setup (ms)", "Setup (KiB)"] : []), ...extra.map(c => c[0])];
+    let html = '<div class="table-wrap"><table class="metrics"><thead><tr>';
+    html += header.map(h => '<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>';
+    for (const r of rows) {
+        const bar = '<div class="bar" aria-hidden="true"><i style="width:'+Math.min(100, r.time_ms/max*100)+'%"></i></div>';
+        html += '<tr><td>'+Number(r.input_size)+'</td><td>'+fmt(r.time_ms, 4)+bar+'</td><td>'+fmt(r.peak_memory_kb, 2)+'</td>';
+        if(showSetup) html += '<td>'+fmt(r.setup.time_ms, 4)+'</td><td>'+fmt(r.setup.peak_memory_kb, 2)+'</td>';
+        html += extra.map(c => '<td>'+c[1](r)+'</td>').join("")+'</tr>';
+    }
+    document.getElementById(id).innerHTML = html+'</tbody></table></div>';
+}
+async function runBenchmarks(){
+    button.disabled = true;
+    button.textContent = "Running…";
+    statusText.textContent = "Measuring execution time and memory…";
+    try {
+        const response = await fetch("/api/analysis", {cache:"no-store"});
+        if (!(response.headers.get("content-type") || "").includes("application/json")) {
+            throw new Error("Server returned an unexpected response (HTTP " + response.status + "). Try again.");
+        }
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Benchmark failed");
+        table("sorting", data.sorting, []);
+        table("hashing", data.hashing, [["Hits", r => Number(r.hits)]], true);
+        table("optimizer", data.optimizer, [["Cost (₹)", r => Number(r.total_cost)], ["Covered", r => Number(r.covered_movies)+"/"+Number(r.input_size)], ["States", r => Number(r.states)]], false, "Movies");
+        table("licensing", data.licensing, [["Matches", r => Number(r.matches)]], true, "Records");
+        statusText.textContent = "Benchmark complete. Results reflect this machine.";
+    } catch (err) {
+        statusText.textContent = "Benchmark failed: " + err.message;
+    } finally {
+        button.disabled=false;
+        button.textContent="Run Benchmarks";
+    }
+}
+button.addEventListener("click", runBenchmarks);
+</script>
+</body>
+</html>

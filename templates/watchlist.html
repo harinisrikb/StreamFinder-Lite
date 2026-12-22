@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Watchlist | StreamFinder</title>
+
+    <style>
+
+        :root {
+            --bg: #101112;
+            --panel: #191a1c;
+            --border: #2d2e30;
+            --gold: #e7ba70;
+            --text: #f2f2f2;
+            --muted: #999b9f;
+            --green: #79c49b;
+            --red: #df8585;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        nav {
+            padding: 22px 6%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1300px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 46px;
+            letter-spacing: -1.5px;
+            margin: 15px 0;
+        }
+
+        h2 {
+            font-size: 21px;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+        }
+
+        input, select {
+            background: #111214;
+            border: 1px solid #393a3d;
+            border-radius: 7px;
+            color: var(--text);
+            padding: 13px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: 1px solid var(--gold);
+        }
+
+        button {
+            background: var(--gold);
+            border: none;
+            border-radius: 7px;
+            color: #151515;
+            padding: 13px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            filter: brightness(1.12);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+
+        .secondary-button {
+            background: transparent;
+            border: 1px solid #414244;
+            color: var(--gold);
+        }
+
+        .remove-button {
+            background: transparent;
+            color: var(--red);
+            border: 1px solid #503333;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            padding: 23px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .poster {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            background: #222326;
+        }
+
+        .poster-placeholder {
+            aspect-ratio: 2 / 3;
+            background: #222326;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .movie-info {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .movie-meta {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: auto;
+        }
+
+        .actions button {
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .availability {
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 12px;
+            color: var(--green);
+        }
+
+        .provider {
+            background: #242628;
+            border: 1px solid #383a3c;
+            padding: 6px 9px;
+            border-radius: 5px;
+            margin: 5px 4px 0 0;
+            display: inline-block;
+            color: var(--text);
+        }
+
+        .message {
+            padding: 18px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            max-width: 320px;
+            background: #242628;
+            border: 1px solid var(--gold);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 16px 22px;
+            z-index: 100;
+            box-shadow: 0 8px 30px #0005;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 700px) {
+
+            .search-grid,
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+            main {
+                padding: 30px 15px;
+            }
+
+        }
+
+    </style>
+<link rel="stylesheet" href="/static/sf-final.css">
+<link rel="icon" href="/static/streamfinder.svg">
+<style>body{--gold:#ff5964;--bg:#0d0e10;--panel:#17181c;--border:#2b2d33;--muted:#a3a5af}</style><link rel="stylesheet" href="/static/sf-tools.css"><link rel="stylesheet" href="/static/sf-pro.css"></head>
+
+<body data-sf-page="watchlist"><!-- SF FINAL --><aside class="sf-sidebar" aria-label="Main navigation"><a class="sf-brand" href="/"><b>STREAM<span>FINDER</span></b><small>STREAMING INTELLIGENCE</small></a><div class="sf-label">WORKSPACE</div><a class="sf-link " href="/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg><span>Home</span></a><a class="sf-link " href="/bulk" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Bulk Search</span></a><a class="sf-link " href="/global" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c6 6 6 14 0 20 M12 2c-6 6-6 14 0 20"/></svg><span>Global Explorer</span></a><a class="sf-link " href="/optimizer" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M16 15h2"/></svg><span>Subscription Optimizer</span></a><a class="sf-link " href="/licensing" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18"/></svg><span>Licensing Timeline</span></a><a class="sf-link sf-active" href="/watchlist" aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Watchlist</span></a><a class="sf-link " href="/analysis" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16l4-5 4 2 6-8"/></svg><span>Algorithm Analysis</span></a><div class="sf-bottom"><i></i> Movie discovery &amp; analytics</div></aside><div class="sf-mobile"><a href="/">STREAM<span>FINDER</span></a><button type="button" onclick="document.body.classList.toggle('sf-open')" aria-label="Toggle navigation">Menu</button></div>
+
+<div class="sf-legacy" hidden><nav>
+    <a class="brand" href="/">StreamFinder.</a>
+    <a href="/">← Back to Home</a>
+</nav></div>
+
+<main>
+
+    <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+
+    <h1>My Watchlist</h1>
+
+    <p class="description">
+        Save your favourite movies, organize your
+        collection and discover where to watch them.
+    </p>
+
+    <div class="panel">
+
+        <h2>Discover & Add Movies</h2>
+
+        <form id="searchForm">
+
+            <div class="search-grid">
+
+                <input
+                    id="movieSearch"
+                    placeholder="Search for a movie..."
+                    required
+                >
+
+                <select id="searchCountry">
+
+                    {% for code, name in countries.items() %}
+
+                    <option value="{{ code }}"
+                        {% if code == 'IN' %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button id="searchButton" type="submit">
+                    Search Movies
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="message"
+             id="searchMessage"
+             role="status"></div>
+
+        <div class="movie-grid"
+             id="searchResults"></div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>Saved Movies</span>
+            <strong id="totalMovies">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Saved Regions</span>
+            <strong id="totalRegions">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Algorithm Execution Time</span>
+            <strong id="executionTime">0 µs</strong>
+        </div>
+
+    </div>
+
+    <h2>Your Collection</h2>
+
+    <div class="toolbar">
+
+        <input
+            id="filterQuery"
+            placeholder="Filter your watchlist..."
+        >
+
+        <select id="filterCountry">
+
+            <option value="ALL">All Regions</option>
+
+            {% for code, name in countries.items() %}
+
+            <option value="{{ code }}">
+                {{ name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select id="sortBy">
+            <option value="recent">Recently Added</option>
+            <option value="rating">Highest Rating</option>
+            <option value="title">Title A–Z</option>
+        </select>
+
+    </div>
+
+    <div id="watchlistMessage"
+         class="message"
+         role="status"></div>
+
+    <div id="watchlistGrid"
+         class="movie-grid"></div>
+
+    <p class="description" style="font-size:12px">
+        Sorting: Merge Sort · Filtering: SQLite ·
+        Membership: Hash Map · Storage: SQLite
+    </p>
+
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<footer>
+    StreamFinder · Data Structures and Algorithm Analysis
+</footer>
+
+<script>
+
+    const $ = id => document.getElementById(id);
+
+    const countries = JSON.parse('{{ countries | tojson }}');
+
+    let savedKeys = new Set();
+
+    let toastTimer;
+    let filterTimer;
+    let watchlistRequest = 0;
+    let searchRequest = 0;
+
+
+    // ======================================
+    // API HELPER
+    // ======================================
+
+    async function api(url, options = {}) {
+
+        const response = await fetch(url, options);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                data.message ||
+                "Request failed."
+            );
+        }
+
+        return data;
+    }
+
+
+    function post(url, data) {
+
+        return api(url, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+        });
+    }
+
+
+    // ======================================
+    // NOTIFICATION
+    // ======================================
+
+    function notify(message) {
+
+        clearTimeout(toastTimer);
+
+        $("toast").textContent = message;
+        $("toast").hidden = false;
+
+        toastTimer = setTimeout(() => {
+
+            $("toast").hidden = true;
+
+        }, 3000);
+    }
+
+
+    // ======================================
+    // HASH-BASED MEMBERSHIP
+    // ======================================
+
+    function movieKey(id, country) {
+
+        return id + ":" + country;
+    }
+
+
+    async function loadSavedKeys() {
+
+        const data = await api(
+            "/api/watchlist/keys"
+        );
+
+        savedKeys = new Set(
+            data.saved_movies.map(
+                movie => movieKey(
+                    movie.movie_id,
+                    movie.country
+                )
+            )
+        );
+    }
+
+
+    // ======================================
+    // CREATE MOVIE CARD
+    // ======================================
+
+    function element(tag, className, text) {
+
+        const node = document.createElement(tag);
+
+        if (className) {
+            node.className = className;
+        }
+
+        if (text !== undefined) {
+            node.textContent = text;
+        }
+
+        return node;
+    }
+
+
+    function createMovieCard(movie, isSaved) {
+
+        const id = movie.movie_id || movie.id;
+
+        const title =
+            movie.movie_title || movie.title;
+
+        const country = movie.country;
+
+        const key = movieKey(id, country);
+
+        const card = element("article", "movie-card");
+
+        function placeholder() {
+
+            return element(
+                "div",
+                "poster-placeholder",
+                title
+            );
+        }
+
+        if (movie.poster) {
+
+            const image = element("img", "poster");
+
+            image.src = movie.poster;
+            image.alt = title;
+            image.loading = "lazy";
+
+            image.onerror = () => {
+                image.replaceWith(placeholder());
+            };
+
+            card.appendChild(image);
+
+        } else {
+
+            card.appendChild(placeholder());
+        }
+
+        const info = element("div", "movie-info");
+
+        info.appendChild(
+            element("div", "movie-title", title)
+        );
+
+        const year = movie.release_date
+            ? movie.release_date.slice(0, 4) + " · "
+            : "";
+
+        info.appendChild(
+            element(
+                "div",
+                "movie-meta",
+                year + (countries[country] || country)
+            )
+        );
+
+        info.appendChild(
+            element(
+                "div",
+                "rating",
+                "★ " + Number(
+                    movie.rating || 0
+                ).toFixed(1)
+            )
+        );
+
+        const actions = element("div", "actions");
+
+        if (isSaved) {
+
+            const checkButton = element(
+                "button",
+                "secondary-button",
+                "Check Availability"
+            );
+
+            const removeButton = element(
+                "button",
+                "remove-button",
+                "Remove Movie"
+            );
+
+            const availabilityBox = element(
+                "div",
+                "availability"
+            );
+
+            checkButton.onclick = () => {
+
+                checkAvailability(
+                    id,
+                    country,
+                    availabilityBox,
+                    checkButton
+                );
+            };
+
+            removeButton.onclick = async () => {
+
+                removeButton.disabled = true;
+
+                try {
+
+                    const result = await post(
+                        "/api/watchlist/remove",
+                        {
+                            movie_id: id,
+                            country: country
+                        }
+                    );
+
+                    savedKeys.delete(key);
+
+                    notify(result.message);
+
+                    refreshSearchButtons();
+
+                    await loadWatchlist();
+
+                } catch (error) {
+
+                    notify(error.message);
+
+                } finally {
+
+                    removeButton.disabled = false;
+                }
+            };
+
+            actions.append(
+                checkButton,
+                removeButton,
+                availabilityBox
+            );
+
+        } else {
+
+            const addButton = element(
+                "button",
+                "",
+                savedKeys.has(key)
+                    ? "✓ Already Saved"
+                    : "+ Add to Watchlist"
+            );
+
+            addButton.dataset.movieKey = key;
+
+            addButton.disabled = savedKeys.has(key);
+
+            addButton.onclick = async () => {
+
+                addButton.disabled = true;
+
+                try {
+
+                    const result = await post(
+                        "/api/watchlist/add",
+                        {
+                            movie_id: id,
+                            movie_title: title,
+                            poster: movie.poster || "",
+                            rating: movie.rating || 0,
+                            country: country
+                        }
+                    );
+
+                    savedKeys.add(key);
+
+                    notify(result.message);
+
+                    refreshSearchButtons();
+
+                    await loadWatchlist();
+
+                } catch (error) {
+
+                    notify(error.message);
+
+                    try {
+                        await loadSavedKeys();
+                    } catch (_) {}
+
+                    refreshSearchButtons();
+                }
+            };
+
+            actions.appendChild(addButton);
+        }
+
+        info.appendChild(actions);
+
+        card.appendChild(info);
+
+        return card;
+    }
+
+
+    function refreshSearchButtons() {
+
+        document.querySelectorAll(
+            "[data-movie-key]"
+        ).forEach(button => {
+
+            const saved = savedKeys.has(
+                button.dataset.movieKey
+            );
+
+            button.disabled = saved;
+
+            button.textContent = saved
+                ? "✓ Already Saved"
+                : "+ Add to Watchlist";
+        });
+    }
+
+
+    // ======================================
+    // SEARCH MOVIES
+    // ======================================
+
+    $("searchForm").addEventListener(
+        "submit",
+        async event => {
+
+            event.preventDefault();
+
+            const query = $("movieSearch").value.trim();
+
+            const country = $("searchCountry").value;
+
+            if (!query) return;
+
+            const requestId = ++searchRequest;
+
+            $("searchButton").disabled = true;
+
+            $("searchMessage").textContent =
+                "Searching movies...";
+
+            $("searchResults").replaceChildren();
+
+            try {
+
+                await loadSavedKeys();
+
+                const movies = await api(
+                    "/api/search?query=" +
+                    encodeURIComponent(query)
+                );
+
+                if (requestId !== searchRequest) return;
+
+                $("searchMessage").textContent =
+                    movies.length
+                        ? movies.length + " movies found"
+                        : "No movies found.";
+
+                movies.forEach(movie => {
+
+                    const card = createMovieCard(
+                        { ...movie, country: country },
+                        false
+                    );
+
+                    $("searchResults").appendChild(card);
+                });
+
+            } catch (error) {
+
+                if (requestId === searchRequest) {
+
+                    $("searchMessage").textContent =
+                        error.message;
+                }
+
+            } finally {
+
+                if (requestId === searchRequest) {
+
+                    $("searchButton").disabled = false;
+                }
+            }
+        }
+    );
+
+
+    $("searchCountry").addEventListener(
+        "change",
+        () => {
+
+            searchRequest++;
+
+            $("searchResults").replaceChildren();
+
+            $("searchMessage").textContent =
+                "Search again for the selected region.";
+
+            $("searchButton").disabled = false;
+        }
+    );
+
+
+    // ======================================
+    // LOAD WATCHLIST
+    // ======================================
+
+    async function loadWatchlist() {
+
+        const requestId = ++watchlistRequest;
+
+        const params = new URLSearchParams({
+
+            country: $("filterCountry").value,
+
+            sort: $("sortBy").value,
+
+            query: $("filterQuery").value
+        });
+
+        $("watchlistMessage").textContent =
+            "Loading your collection...";
+
+        try {
+
+            const data = await api(
+                "/api/watchlist?" + params.toString()
+            );
+
+            if (requestId !== watchlistRequest) return;
+
+            $("totalMovies").textContent =
+                data.total_movies;
+
+            $("totalRegions").textContent =
+                data.total_regions;
+
+            $("executionTime").textContent =
+                (data.execution_time * 1000000)
+                    .toFixed(2) + " µs";
+
+            $("watchlistGrid").replaceChildren();
+
+            $("watchlistMessage").textContent =
+                data.movies.length
+                    ? data.movies.length + " saved entries"
+                    : "No saved movies match your filters.";
+
+            data.movies.forEach(movie => {
+
+                $("watchlistGrid").appendChild(
+                    createMovieCard(movie, true)
+                );
+            });
+
+        } catch (error) {
+
+            if (requestId === watchlistRequest) {
+
+                $("watchlistMessage").textContent =
+                    error.message;
+            }
+        }
+    }
+
+
+    // ======================================
+    // LIVE OTT AVAILABILITY
+    // ======================================
+
+    async function checkAvailability(
+        movieId,
+        country,
+        container,
+        button
+    ) {
+
+        container.textContent =
+            "Checking availability...";
+
+        button.disabled = true;
+
+        try {
+
+            const data = await api(
+                "/api/availability/" +
+                movieId +
+                "?country=" +
+                encodeURIComponent(country)
+            );
+
+            const providers = data.subscription || [];
+
+            container.replaceChildren();
+
+            if (providers.length === 0) {
+
+                container.textContent =
+                    "No subscription providers listed.";
+
+                return;
+            }
+
+            container.appendChild(
+                element(
+                    "div",
+                    "",
+                    "Available through:"
+                )
+            );
+
+            providers.forEach(provider => {
+
+                container.appendChild(
+                    element(
+                        "span",
+                        "provider",
+                        provider.provider_name
+                    )
+                );
+            });
+
+        } catch (error) {
+
+            container.textContent =
+                "Availability check failed. Try again.";
+
+        } finally {
+
+            button.disabled = false;
+        }
+    }
+
+
+    // ======================================
+    // SORTING AND FILTERING
+    // ======================================
+
+    $("sortBy").addEventListener(
+        "change",
+        loadWatchlist
+    );
+
+    $("filterCountry").addEventListener(
+        "change",
+        loadWatchlist
+    );
+
+    $("filterQuery").addEventListener(
+        "input",
+        () => {
+
+            clearTimeout(filterTimer);
+
+            filterTimer = setTimeout(
+                loadWatchlist,
+                250
+            );
+        }
+    );
+
+
+    // ======================================
+    // INITIALIZATION
+    // ======================================
+
+    async function initialize() {
+
+        try {
+
+            await loadSavedKeys();
+
+            await loadWatchlist();
+
+        } catch (error) {
+
+            $("watchlistMessage").textContent =
+                error.message;
+        }
+    }
+
+    initialize();
+
+</script>
+
+<script src="/static/sf-pro.js"></script></body>
+</html>

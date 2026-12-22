@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Subscription Optimizer — StreamFinder</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #111214;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .opt-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            border-bottom: 1px solid #303136;
+        }
+
+        .opt-logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .gold {
+            color: #e5b86b;
+        }
+
+        .opt-nav a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .opt-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 60px auto;
+        }
+
+        .eyebrow {
+            color: #e5b86b;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .opt-title {
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 15px 0;
+        }
+
+        .muted {
+            color: #a5a7ae;
+            line-height: 1.7;
+        }
+
+        .opt-panel {
+            background: #1a1b1e;
+            border: 1px solid #303136;
+            border-radius: 14px;
+            padding: 28px;
+            margin: 30px 0;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            background: #111214;
+            color: white;
+            border: 1px solid #393a40;
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 17px;
+            resize: vertical;
+        }
+
+        .opt-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .region-box {
+            flex: 1;
+            padding: 17px;
+            background: #111214;
+            border: 1px solid #393a40;
+            border-radius: 8px;
+        }
+
+        .opt-button {
+            background: #e5b86b;
+            color: #111214;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .opt-button:hover {
+            background: #f2cd8c;
+        }
+
+        .opt-button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        .opt-stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .opt-stat {
+            background: #1a1b1e;
+            border: 1px solid #303136;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .opt-stat h2 {
+            color: #e5b86b;
+            font-size: 32px;
+            margin: 15px 0 0;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .platform-card {
+            background: #1a1b1e;
+            border: 1px solid #303136;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .platform-card h3 {
+            margin-top: 0;
+        }
+
+        .movie-tag {
+            display: inline-block;
+            background: #292a2e;
+            border: 1px solid #38393e;
+            border-radius: 6px;
+            padding: 7px 12px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .opt-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a1b1e;
+            margin: 20px 0;
+        }
+
+        .opt-table th,
+        .opt-table td {
+            padding: 18px;
+            border-bottom: 1px solid #303136;
+            text-align: left;
+        }
+
+        .opt-table th {
+            color: #e5b86b;
+        }
+
+        .opt-warning {
+            color: #e5b86b;
+            padding: 15px 0;
+            line-height: 1.7;
+        }
+
+        .opt-footer {
+            border-top: 1px solid #303136;
+            padding: 30px 5%;
+            color: #92949b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        #optResults {
+            display: none;
+        }
+    </style>
+<link rel="stylesheet" href="/static/sf-final.css">
+<link rel="icon" href="/static/streamfinder.svg">
+<style>body{--gold:#ff5964;--bg:#0d0e10;--panel:#17181c;--border:#2b2d33;--muted:#a3a5af}</style><link rel="stylesheet" href="/static/sf-tools.css"><link rel="stylesheet" href="/static/sf-pro.css"></head>
+
+<body data-sf-page="optimizer"><!-- SF FINAL --><aside class="sf-sidebar" aria-label="Main navigation"><a class="sf-brand" href="/"><b>STREAM<span>FINDER</span></b><small>STREAMING INTELLIGENCE</small></a><div class="sf-label">WORKSPACE</div><a class="sf-link " href="/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg><span>Home</span></a><a class="sf-link " href="/bulk" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Bulk Search</span></a><a class="sf-link " href="/global" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c6 6 6 14 0 20 M12 2c-6 6-6 14 0 20"/></svg><span>Global Explorer</span></a><a class="sf-link sf-active" href="/optimizer" aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M16 15h2"/></svg><span>Subscription Optimizer</span></a><a class="sf-link " href="/licensing" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18"/></svg><span>Licensing Timeline</span></a><a class="sf-link " href="/watchlist" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Watchlist</span></a><a class="sf-link " href="/analysis" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16l4-5 4 2 6-8"/></svg><span>Algorithm Analysis</span></a><div class="sf-bottom"><i></i> Movie discovery &amp; analytics</div></aside><div class="sf-mobile"><a href="/">STREAM<span>FINDER</span></a><button type="button" onclick="document.body.classList.toggle('sf-open')" aria-label="Toggle navigation">Menu</button></div>
+
+<div class="sf-legacy" hidden><nav class="opt-nav">
+    <div class="opt-logo">
+        STREAM<span class="gold">FINDER</span>
+    </div>
+
+    <a href="/">Back to Home</a>
+</nav></div>
+
+<main class="opt-container">
+
+    <div class="eyebrow">
+        SMARTER SUBSCRIPTIONS
+    </div>
+
+    <h1 class="opt-title">
+        Subscription Optimizer
+    </h1>
+
+    <p class="muted">
+        Discover the most affordable combination of
+        streaming subscriptions for your movie list.
+    </p>
+
+    <div class="opt-panel">
+
+        <h3>What do you want to watch?</h3>
+
+        <textarea id="movieInput"
+            placeholder="Interstellar, Inception, Dune, Oppenheimer"></textarea>
+
+        <p class="muted">
+            Separate movie names using commas or new lines.
+            Maximum 20 movies.
+        </p>
+
+        <div class="opt-actions">
+
+            <div class="region-box">
+                Region: India (INR)
+            </div>
+
+            <button class="opt-button"
+                    id="optButton"
+                    onclick="runOptimizer()">
+                Optimize Subscriptions
+            </button>
+
+        </div>
+
+        <p class="muted">
+            Subscription prices are illustrative.
+            Availability data is retrieved from TMDB.
+        </p>
+
+        <div id="optStatus"></div>
+
+    </div>
+
+    <section id="optResults">
+
+        <h2>Optimization Results</h2>
+
+        <div class="opt-stats" id="optStats"></div>
+
+        <h2>Recommended Platforms</h2>
+
+        <p class="muted">
+            Exact solution calculated using Dynamic
+            Programming with Bitmasking, among priced
+            providers.
+        </p>
+
+        <div class="platform-grid"
+             id="recommendedPlatforms"></div>
+
+        <div class="opt-panel">
+
+            <h2>Optimization Details</h2>
+
+            <p class="muted">
+                Minimum-cost coverage calculated with Dynamic Programming and Bitmasking.
+            </p>
+
+            <div class="table-wrap">
+                <table class="opt-table">
+
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                                                        <th>Dynamic Programming</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="comparisonBody"></tbody>
+
+                </table>
+            </div>
+
+            <div id="algorithmSummary"></div>
+
+        </div>
+
+        <h2>Platform Movie Coverage</h2>
+
+        <div class="platform-grid"
+             id="allPlatforms"></div>
+
+        <div id="optWarnings"
+             class="opt-warning"></div>
+
+    </section>
+
+</main>
+
+<footer class="opt-footer">
+    STREAMFINDER — Data Structures and Algorithm Analysis Project
+    <br>
+    Movie availability data provided by JustWatch via TMDB.
+    <br>
+    Subscription prices are illustrative and not live prices.
+</footer>
+
+<script>
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(
+            /[&<>"']/g,
+            character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]
+        );
+    }
+
+    function statCard(label, value) {
+        return `
+            <div class="opt-stat">
+                <span class="muted">
+                    ${escapeHTML(label)}
+                </span>
+                <h2>${escapeHTML(value)}</h2>
+            </div>
+        `;
+    }
+
+    function platformCard(name, movies) {
+
+        const tags = movies.map(movie => `
+            <span class="movie-tag">
+                ${escapeHTML(movie)}
+            </span>
+        `).join("");
+
+        return `
+            <div class="platform-card">
+
+                <h3>${escapeHTML(name)}</h3>
+
+                <p class="gold">
+                    ${movies.length} movies covered
+                </p>
+
+                <div>${tags}</div>
+
+            </div>
+        `;
+    }
+
+    function comparisonRow(label, dp) {
+        return `
+            <tr>
+                <td>${escapeHTML(label)}</td>
+                <td>${escapeHTML(dp)}</td>
+            </tr>
+        `;
+    }
+
+    async function runOptimizer() {
+
+        const input = document
+            .getElementById("movieInput").value;
+
+        const movies = [...new Set(
+            input.split(/[,\n]+/)
+                 .map(movie => movie.trim())
+                 .filter(Boolean)
+        )];
+
+        const status = document
+            .getElementById("optStatus");
+
+        const button = document
+            .getElementById("optButton");
+
+        const results = document
+            .getElementById("optResults");
+
+        results.style.display = "none";
+
+        if (movies.length === 0) {
+            status.textContent =
+                "Please enter at least one movie.";
+            return;
+        }
+
+        if (movies.length > 20) {
+            status.textContent =
+                "Maximum 20 movies allowed.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Optimizing...";
+
+        status.textContent =
+            "Fetching movie availability and running Dynamic Programming...";
+
+        try {
+
+            const response = await fetch("/api/optimize", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    movies: movies,
+                    country: "IN"
+                })
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.error) {
+                throw new Error(
+                    data.error || "Optimization failed"
+                );
+            }
+
+            const dp = data.dynamic_programming;
+
+            const total = data.total_movies;
+            const mapping = data.platform_movies;
+
+            const fullCoverage =
+                dp.covered_movies === total &&
+                total > 0 &&
+                data.failed_movies.length === 0;
+
+            document.getElementById("optStats").innerHTML =
+
+                statCard(
+                    fullCoverage
+                        ? "Minimum Monthly Cost"
+                        : "Partial Coverage Cost",
+                    "₹" + dp.total_cost
+                ) +
+
+                statCard(
+                    "Movies Covered",
+                    dp.covered_movies + "/" + total
+                ) +
+
+                statCard(
+                    "Subscriptions Required",
+                    dp.platforms.length
+                ) +
+
+                statCard(
+                    "Data Fetch Time",
+                    data.fetch_time.toFixed(3) + "s"
+                );
+
+            document
+                .getElementById("recommendedPlatforms")
+                .innerHTML = dp.platforms.length
+
+                ? dp.platforms.map(platform =>
+                    platformCard(
+                        platform,
+                        mapping[platform] || []
+                    )
+                ).join("")
+
+                : "<p>No priced subscriptions found.</p>";
+
+            document.getElementById("comparisonBody").innerHTML =
+                comparisonRow("Total Monthly Cost", "₹" + dp.total_cost) +
+                comparisonRow("Movies Covered", dp.covered_movies + "/" + total) +
+                comparisonRow("Selected Platforms", dp.platforms.join(", ") || "None") +
+                comparisonRow("Execution Time", (dp.execution_time * 1000000).toFixed(2) + " µs") +
+                comparisonRow("Coverage States", dp.states) +
+                comparisonRow("Solution", fullCoverage ? "Minimum cost for all movies" : "Maximum coverage, minimum cost");
+            document.getElementById("algorithmSummary").textContent =
+                "Each movie is represented by a bit; DP keeps the cheapest combination for each coverage state.";
+
+            document
+                .getElementById("allPlatforms")
+                .innerHTML = Object.entries(mapping)
+                .map(([platform, titles]) =>
+                    platformCard(platform, titles)
+                ).join("");
+
+            let warnings = [];
+
+            if (dp.uncovered_movies.length) {
+                warnings.push(
+                    "Uncovered movies: " +
+                    dp.uncovered_movies.join(", ")
+                );
+            }
+
+            if (data.failed_movies.length) {
+                warnings.push(
+                    "Failed movie requests: " +
+                    data.failed_movies.map(movie =>
+                        movie.title + " (" +
+                        movie.reason + ")"
+                    ).join(", ")
+                );
+            }
+
+            if (data.unpriced_platforms.length) {
+                warnings.push(
+                    "Providers excluded because prices " +
+                    "are not configured: " +
+                    data.unpriced_platforms.join(", ")
+                );
+            }
+
+            warnings.push(
+                "Prices are illustrative. Results are optimal " +
+                "only for the configured providers and prices."
+            );
+
+            document.getElementById("optWarnings")
+                .innerHTML = warnings.map(warning =>
+                    `<p>${escapeHTML(warning)}</p>`
+                ).join("");
+
+            status.textContent = "";
+
+            results.style.display = "block";
+
+            results.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        } catch (error) {
+
+            status.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent =
+                "Optimize Subscriptions";
+
+        }
+    }
+
+</script>
+
+<script src="/static/sf-pro.js"></script></body>
+</html>
